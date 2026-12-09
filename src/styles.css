@@ -1,0 +1,1757 @@
+/* ─────────────────────────────────────────────
+   Design tokens
+   Look: white surfaces lifted off a light green page with soft,
+   layered shadows (depth instead of black outlines).
+   Motion: only what the visitor drives. The one exception is the scroll
+   reveal (fade-in as items enter the screen), which follows the visitor's scrolling.
+   ───────────────────────────────────────────── */
+:root {
+  --page: #eef7f1;       /* page background: light green */
+  --surface: #ffffff;    /* cards, panels, tab bar */
+  --ink: #0e2a47;        /* text, active tab, buttons */
+  --ink-muted: #4a6178;  /* secondary text */
+  --line: #d8e7dd;       /* hairlines, quiet borders */
+  --soft: #e6f2ea;       /* hover fills */
+  --tree: #9dbaa7;       /* tree arrows, taxiway lines */
+  --asphalt: #46525f;    /* runway surface */
+  --marking: #ffffff;    /* runway paint */
+  --lit: #7cc8ec;        /* runway already travelled */
+
+  --font: Arial, Helvetica, sans-serif;
+
+  /* Type scale (1rem = 16px) */
+  --fs-page: 2.25rem;    /* page titles                   36px */
+  --fs-detail: 2rem;     /* title on a detail page        32px */
+  --fs-section: 1.375rem;/* "Description" etc.            22px */
+  --fs-card: 1.25rem;    /* card titles                   20px */
+  --fs-body: 1rem;       /* paragraphs                    16px */
+  --fs-meta: 1rem;       /* dates, organisation           16px */
+  --fs-small: 0.8125rem; /* chips, spec labels            13px */
+
+  /* Depth: two stacked shadows read as real elevation */
+  --shadow-1: 0 1px 2px rgba(14, 42, 71, 0.06), 0 4px 14px rgba(14, 42, 71, 0.07);
+  --shadow-2: 0 2px 4px rgba(14, 42, 71, 0.08), 0 14px 32px rgba(14, 42, 71, 0.12);
+  --radius: 12px;
+
+  --gutter: 16px;
+  --max: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-stretch: normal;
+  letter-spacing: normal;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Tabs: subtle pills on a white bar with a curved bottom edge ── */
+.tabs {
+  background: var(--surface);
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 1px 0 rgba(14, 42, 71, 0.04), 0 6px 18px rgba(14, 42, 71, 0.05);
+  position: relative;
+  z-index: 3;
+}
+.tabs__list {
+  list-style: none;
+  margin: 0;
+  padding: 14px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tabs__logo {
+  display: flex;
+  align-items: center;
+  margin-right: 14px;
+}
+.tabs__logo img {
+  width: auto;
+  height: 30px;
+}
+.tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tabs__tab:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+/* Current page: filled navy pill */
+.tabs__tab.active {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* ── Page shell ── */
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 40px var(--gutter) 96px;
+}
+
+.page-title {
+  font-size: var(--fs-page);
+  font-weight: 700;
+}
+
+.empty-note {
+  margin: 12px 0 24px;
+}
+
+/* ── List header: title left, sort right ── */
+.list-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sort-control label {
+  font-weight: 700;
+}
+.sort-control select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-1);
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+/* ── Surface card used on detail pages ── */
+.sheet {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+/* ── Entry list: one card per row, top to bottom ── */
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.entry-box {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: 22px 26px 24px;
+  text-decoration: none;
+}
+/* Hover: the card lifts (stronger shadow). Instant, no transition. */
+.entry-box:hover {
+  box-shadow: var(--shadow-2);
+}
+.entry-box:hover .entry-box__title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.entry-box__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.entry-box__text {
+  min-width: 0;
+}
+.entry-box__title {
+  font-size: var(--fs-card);
+  font-weight: 700;
+}
+.entry-box__overview {
+  margin: 8px 0 0;
+  max-width: 75ch;
+  color: var(--ink-muted);
+}
+.entry-box__date {
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.entry-box__date--empty {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* Optional logo panel down the left side of a box (e.g. Certifications).
+   It stretches to the full height of the box. */
+.entry-box--with-logo {
+  padding-left: 0;
+}
+/* Title/overview/date block centred vertically against the logo panel */
+.entry-box--with-logo .entry-box__main {
+  align-self: center;
+}
+.entry-box__logo {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 120px;
+  margin: -22px 0 -24px;       /* cancel the box's top/bottom padding so it runs edge to edge */
+  padding: 14px;
+  border-right: 1px solid var(--line);
+  border-radius: var(--radius) 0 0 var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.entry-box__logo img {
+  width: 100%;
+  height: 100%;
+  max-height: 110px;
+  object-fit: contain;
+}
+
+/* ── Homepage Certifications: endless right-to-left gallery ──
+   CertificateGallery.jsx moves the track, so drifting and dragging share one position. */
+.gallery {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  padding: 8px 0 24px;
+  overflow: hidden;
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: pan-y;             /* phones: up/down still scrolls the page */
+  user-select: none;
+}
+.gallery.is-dragging,
+.gallery.is-dragging .gallery__card {
+  cursor: grabbing;
+}
+.gallery__track {
+  display: flex;
+  width: max-content;
+}
+.gallery__group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+.gallery__group > li {
+  display: flex;
+  margin-right: 24px;
+}
+.gallery__card {
+  display: block;
+  width: 240px;
+  padding: 20px 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  text-align: center;
+  text-decoration: none;
+}
+.gallery__card:hover {
+  box-shadow: var(--shadow-2);
+}
+.gallery__card:hover .gallery__title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gallery__date,
+.gallery__title {
+  display: block;
+}
+.gallery__title {
+  margin-top: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.gallery__date {
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+}
+
+/* ── Certifications: small tiles that wrap as more are added ── */
+.cert-wall {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.cert-wall > li {
+  display: flex;
+}
+.cert-card {
+  flex: 1;
+  padding: 20px 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  text-align: center;
+  text-decoration: none;
+}
+.cert-card:hover {
+  box-shadow: var(--shadow-2);
+}
+.cert-card:hover .cert-card__title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cert-card__certificate {
+  width: 100%;
+  height: 200px;                  /* landscape and portrait certificates both fit this height */
+  object-fit: contain;
+}
+.cert-card__logo {
+  width: 100%;
+  height: 64px;
+  object-fit: contain;
+}
+.cert-card__title {
+  margin-top: 14px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.cert-card__date {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+}
+/* Phones: two tiles per row */
+@media (max-width: 560px) {
+  .cert-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* ── Tree arrows: a soft line drops from the tab bar and branches into each card ──
+   --tree-x = how far left of the cards the vertical line sits.
+   .list-header::before = line from the tab bar down past the page title
+   li::before            = line down beside each card (stops halfway on the last one)
+   li::after             = horizontal branch into the card
+   .entry-box::before    = arrowhead */
+.entry-page {
+  --tree-x: 48px;
+  --tree-line: 2px solid var(--tree);
+  position: relative;
+}
+.entry-page .list-header {
+  position: relative;
+}
+.entry-page .list-header::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--tree-x));
+  top: -40px;            /* reaches up to the tab bar (page top padding) */
+  bottom: -32px;         /* reaches down to the first card (header margin) */
+  border-left: var(--tree-line);
+}
+.entry-list > li {
+  position: relative;
+}
+.entry-list > li::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--tree-x));
+  top: -18px;            /* covers the gap between cards */
+  bottom: 0;
+  border-left: var(--tree-line);
+}
+.entry-list > li:first-child::before {
+  top: 0;
+}
+.entry-list > li:last-child::before {
+  bottom: 50%;
+}
+.entry-list > li::after {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--tree-x));
+  width: calc(var(--tree-x) - 4px);
+  top: 50%;
+  border-top: var(--tree-line);
+}
+.entry-box::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-top: var(--tree-line);
+  border-right: var(--tree-line);
+  transform: translateY(-50%) rotate(45deg);
+}
+/* Not enough margin beside the content: make room inside instead */
+@media (max-width: 1259px) {
+  .entry-page {
+    --tree-x: 36px;
+    padding-left: 36px;
+  }
+}
+
+/* ── Projects list: small round photo pinned over the top corner of each card,
+   hanging out past the edge, alternating right / left. Cards keep their normal
+   full width. No tree arrows here. */
+.entry-page--photos .list-header::before,
+.entry-page--photos .entry-list > li::before,
+.entry-page--photos .entry-list > li::after,
+.entry-page--photos .entry-box::before {
+  display: none;
+}
+.entry-page.entry-page--photos {
+  padding-left: 0;
+  --photo-w: 116px;   /* circle diameter */
+  --photo-x: -43px;   /* sideways offset from the card edge, negative = hangs outside */
+  --photo-y: -36px;   /* offset from the card top, negative = sits above the card */
+}
+/* A little more space between cards so a photo never covers the text of the card above */
+.entry-page--photos .entry-list {
+  gap: 24px;
+}
+.entry-photo {
+  position: absolute;
+  z-index: 1;
+  top: var(--photo-y);
+  width: var(--photo-w);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow-1);
+  pointer-events: none;           /* clicks go through to the card link */
+}
+.entry-photo img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  max-width: none;
+}
+.entry-row--photo-right .entry-photo { right: var(--photo-x); }
+.entry-row--photo-left .entry-photo  { left: var(--photo-x); }
+/* Room inside the card so the text never runs under the part of the photo that overlaps it */
+.entry-row--photo-right .entry-box {
+  padding-right: calc(var(--photo-w) + var(--photo-x) + 20px);
+}
+.entry-row--photo-left .entry-box {
+  padding-left: calc(var(--photo-w) + var(--photo-x) + 20px);
+}
+/* Narrower screens: little margin beside the cards, so the photo hangs out less */
+@media (max-width: 1259px) {
+  .entry-page.entry-page--photos {
+    --photo-x: -10px;
+  }
+}
+
+/* ── Detail page ── */
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.back-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-right: 4px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.back-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.back-link__icon {
+  flex-shrink: 0;
+}
+
+.detail__head {
+  padding: 28px 28px 24px;
+}
+.detail__title {
+  font-size: var(--fs-detail);
+  font-weight: 700;
+}
+/* Organisation line: no label. min-height keeps the space when empty. */
+.detail__org {
+  margin: 8px 0 0;
+  min-height: 1.6em;
+  color: var(--ink-muted);
+  font-size: var(--fs-meta);
+}
+
+.detail__section {
+  padding: 26px 28px 30px;
+}
+/* The single straight line between the title section and the description */
+.detail__divider {
+  margin: 0 28px;
+  border: 0;
+  border-top: 1px solid #000;
+}
+
+.section-title {
+  font-size: var(--fs-section);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.subsection-title {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  margin: 28px 0 10px;
+}
+
+.prose p {
+  max-width: 70ch;
+  margin: 0 0 14px;
+}
+.prose ul {
+  max-width: 70ch;
+  margin: 0 0 14px;
+  padding-left: 1.25em;
+}
+
+/* Pictures placed between description paragraphs, side by side.
+   --sequence puts an arrow between them (before → after). */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin: 24px 0 28px;
+}
+.figures--sequence {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+.figures__item {
+  margin: 0;
+}
+.figures__item img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--shadow-1);
+}
+.figures__item .image-grid__link:hover img {
+  box-shadow: var(--shadow-2);
+}
+.figures__item figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: center;
+}
+.figures__arrow {
+  color: var(--ink);
+  margin-bottom: 24px;            /* lines the arrow up with the pictures, not the captions */
+}
+.prose li + li {
+  margin-top: 6px;
+}
+
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--soft);
+  font-size: 0.875rem;
+}
+
+.detail__links {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Project detail pages: same layout, text centred inside the card.
+   The 70ch paragraph column is centred too (margin auto), otherwise the
+   centred text would sit in a column stuck to the left edge. */
+.detail--centered .detail__card {
+  text-align: center;
+}
+.detail--centered .prose p,
+.detail--centered .prose ul {
+  margin-left: auto;
+  margin-right: auto;
+}
+.detail--centered .prose ul {
+  padding-left: 0;
+  list-style-position: inside;
+}
+.detail--centered .tag-list,
+.detail--centered .detail__links {
+  justify-content: center;
+}
+/* ── Case-study project page (CaseStudy.jsx) ──
+   Outcome first, short, picture-led. Uses the existing type scale:
+   title 32px > key numbers 28px > outcome 18px > body 16px > tag line 13px. */
+.case__tagline {
+  margin: 0 0 10px;
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.case__outcome {
+  max-width: 60ch;
+  margin: 16px auto 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.case__stats {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 26px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.case__stat {
+  flex: 1 1 0;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  text-align: center;
+}
+.case__stat + .case__stat {
+  border-left: 1px solid var(--line);
+}
+.case__stat dd {
+  order: -1;                      /* number above its label */
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.case__stat:first-child dd {
+  font-size: 2rem;                /* the headline figure leads */
+}
+.case__stat dt {
+  margin-top: 4px;
+  color: var(--ink-muted);
+}
+.case__hero {
+  margin: 0 28px 28px;
+}
+.case__hero img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: var(--shadow-1);
+}
+.case__hero figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+/* "What it's made of": part on the left, material on the right, hairline rows */
+.case__materials {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.case__material {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.case__material dt {
+  font-weight: 700;
+}
+.case__material dd {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .case__material {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+.case__gap {
+  margin-top: 36px;
+}
+.case__role {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 60ch;
+}
+.case__role li + li {
+  margin-top: 8px;
+}
+.case__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.case__step p {
+  max-width: 60ch;
+  margin: 10px auto 0;
+}
+.case__step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 700;
+}
+.case__step-figure {
+  max-width: 640px;
+  margin: 16px auto 0;
+}
+.case__learned {
+  max-width: 60ch;
+  margin: 0 auto;
+}
+/* Case-study pages read left-aligned (overrides the centred project pages),
+   in plain Arial at normal weight and spacing so small text never looks squeezed. */
+.detail--centered .case {
+  text-align: left;
+}
+.case,
+.case * {
+  font-family: Arial, sans-serif;
+  font-stretch: normal;
+  letter-spacing: normal;
+}
+.case p,
+.case li,
+.case figcaption {
+  line-height: 1.7;
+}
+.detail--centered .case .case__outcome,
+.detail--centered .case .case__role,
+.detail--centered .case .case__step p,
+.detail--centered .case .case__learned,
+.detail--centered .case .case__step-figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+.case .case__tagline {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.case .case__stat dt {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.case .case__role li {
+  padding-left: 1.1em;
+  position: relative;
+}
+.case .case__role li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.case .case__hero figcaption {
+  text-align: center;
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+.detail--centered .case .case__stats,
+.detail--centered .case .case__stat {
+  text-align: center;
+}
+.case__step-label {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.case .case__step-figure figcaption {
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+.detail--centered .case .tag-list,
+.detail--centered .case .detail__links {
+  justify-content: flex-start;
+}
+/* Fill the card's width: role beside materials/facts, and each step's
+   text beside its picture (stacks on phones). */
+.case__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.case__step--split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 36px;
+  align-items: center;
+}
+.detail--centered .case .case__step--split .case__step-figure {
+  max-width: none;
+  margin: 0;
+}
+.case__step-text p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .case__pair,
+  .case__step--split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+/* "What I learned" sits centred as the closing note of each case-study page */
+.detail--centered .case .case__learned-title,
+.detail--centered .case .case__learned {
+  text-align: center;
+}
+.detail--centered .case .case__learned {
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 760px) {
+  .case__stat {
+    flex-basis: 100%;
+  }
+  .case__stat + .case__stat {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .case__hero {
+    margin: 0 18px 22px;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 10px;
+  box-shadow: var(--shadow-1);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover {
+  background: #1d4470;
+  box-shadow: var(--shadow-2);
+}
+
+/* ── Images: on their own, rounded, lifted ── */
+.image-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.image-grid__link {
+  display: block;
+  border-radius: 10px;
+}
+.image-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--shadow-1);
+}
+.image-grid__link:hover img {
+  box-shadow: var(--shadow-2);
+}
+
+/* ── Homepage hero: name left, round photo right ── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 48px;
+  min-height: calc(100vh - 140px);
+  padding-bottom: 48px;
+}
+.hero__name {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+}
+.hero__tagline {
+  margin: 20px 0 0;
+  max-width: 40ch;
+  font-size: 1.25rem;
+  color: var(--ink-muted);
+}
+.hero__welcome {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.hero__intro {
+  margin: 16px 0 0;
+  max-width: 46ch;
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+.hero__photo {
+  width: clamp(280px, 32vw, 400px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+  border: 6px solid var(--surface);
+  box-shadow: var(--shadow-2);
+}
+
+/* ── About Me: homepage band (see .showcase) and the About page ── */
+.showcase.about {
+  --band: #e1efe6;
+}
+.about + .journey {
+  padding-top: 72px;
+}
+.about__text {
+  position: relative;
+  max-width: 72ch;
+  margin: 0 auto;
+  font-size: 1.125rem;
+}
+.about__text p {
+  margin: 0 0 16px;
+}
+.about-page .about__text {
+  margin: 0;
+}
+
+/* ── Homepage: runway timeline ── */
+.journey {
+  padding-top: 32px;
+}
+.journey__heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 32px;
+}
+.journey__track {
+  position: relative;
+  padding: 120px 0;
+}
+
+/* The runway strip, centred. Everything inside is decoration (aria-hidden). */
+.runway {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 76px;
+  transform: translateX(-50%);
+  background: var(--asphalt);
+  border-left: 3px solid var(--marking);
+  border-right: 3px solid var(--marking);
+  border-radius: 6px;
+  box-shadow: var(--shadow-1);
+}
+/* "Piano key" threshold stripes at each end */
+.runway__threshold {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 56px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--marking) 0 6px,
+    transparent 6px 11px
+  );
+  z-index: 1;
+}
+.runway__threshold--top { top: 12px; }
+.runway__threshold--bottom { bottom: 12px; }
+/* Dashed centreline */
+.runway__centreline {
+  position: absolute;
+  top: 84px;
+  bottom: 84px;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--marking) 0 26px,
+    transparent 26px 46px
+  );
+}
+/* Solid lit line from the plane down to the start: its top is set from the scroll position */
+.runway__travelled {
+  position: absolute;
+  top: 100%;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%);
+  background: var(--lit);
+}
+/* Plane casts a soft shadow so it sits above the tarmac */
+.runway__plane {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  color: var(--ink);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.35));
+  z-index: 2;
+}
+
+/* Milestones: alternate left / right of the runway */
+.journey__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.journey__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr);
+  align-items: center;
+}
+.journey__item + .journey__item {
+  margin-top: 56px;
+}
+.journey__item--left .journey__card { grid-column: 1; grid-row: 1; }
+.journey__item--right .journey__card { grid-column: 3; grid-row: 1; }
+.journey__marker {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--marking);
+  background: var(--asphalt);
+  position: relative;
+  z-index: 1;
+}
+
+/* Painted photo in the empty space opposite each milestone card (same style as the Experience section) */
+.journey__photo {
+  grid-row: 1;
+  justify-self: center;
+  width: clamp(240px, 26vw, 380px);
+  aspect-ratio: 4 / 3;
+}
+.journey__photo--portrait {
+  width: clamp(200px, 19vw, 290px);
+  aspect-ratio: 3 / 4;
+}
+.journey__item--left .journey__photo { grid-column: 3; }
+.journey__item--right .journey__photo { grid-column: 1; }
+/* The About tab jumps here: leave a little space above the heading */
+#about {
+  scroll-margin-top: 24px;
+}
+
+/* Card: dashed outline until the plane reaches it, then a white lifted card.
+   Logo sits in a panel down the left side, full height of the card, always in colour. */
+.journey__card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border: 1.5px dashed var(--tree);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+}
+.journey__logo {
+  flex-shrink: 0;
+  width: 112px;
+  padding: 12px;
+  background: transparent;              /* white only once the plane reaches the card */
+  border-right: 1px dashed var(--tree);
+  border-radius: var(--radius) 0 0 var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.journey__logo img {
+  width: 100%;
+  height: 100%;
+  max-height: 120px;
+  object-fit: contain;
+  mix-blend-mode: multiply;   /* white inside a logo file blends into whatever is behind it,
+                                 so no white box shows until the card itself turns white */
+}
+.journey__body {
+  min-width: 0;
+  padding: 18px 22px 20px;
+}
+.journey__length {
+  font-weight: 400;
+  white-space: nowrap;
+}
+/* Short "taxiway" line joining the card to the runway edge */
+.journey__card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 29px;
+  height: 2px;
+  background: var(--tree);
+}
+.journey__item--left .journey__card::after { left: 100%; }
+.journey__item--right .journey__card::after { right: 100%; }
+
+.journey__item.is-reached .journey__card {
+  border-color: transparent;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+}
+.journey__item.is-reached .journey__logo {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.journey__item.is-reached .journey__marker {
+  background: var(--lit);
+}
+.journey__date {
+  margin: 0;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+}
+.journey__title {
+  margin-top: 4px;
+  font-size: var(--fs-card);
+  font-weight: 700;
+}
+.journey__text {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+}
+
+/* ── Homepage sections after the runway ──
+   Each section is a full-width band. Bands alternate soft / darker and are
+   split by a very faint line. The band colour is drawn by ::before, which
+   stretches to the full window width behind the centred content. */
+html,
+body {
+  overflow-x: clip;                /* the full-width bands never cause sideways scrolling */
+}
+.flow {
+  position: relative;
+  margin-top: 120px;               /* breathing room after the runway */
+}
+.showcase {
+  position: relative;
+  isolation: isolate;              /* keeps the band behind its own content */
+  padding: 88px 0 96px;
+  --band: #f7fbf8;                 /* soft band */
+}
+.showcase:nth-child(even) {
+  --band: #e1efe6;                 /* darker band */
+}
+.showcase::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--band);
+  border-top: 1px solid rgba(14, 42, 71, 0.07);   /* very light separating line */
+}
+.showcase__heading {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 56px;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+.showcase__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  /* wider than the page column so the cards sit closer to the window edges */
+  width: min(1360px, calc(100vw - 48px));
+  left: 50%;
+  transform: translateX(-50%);
+}
+/* Timeline down the middle of each section */
+.showcase__list::before {
+  content: '';
+  position: absolute;
+  top: -28px;
+  bottom: -28px;
+  left: 50%;
+  border-left: 2px dashed var(--tree);
+  transform: translateX(-1px);
+}
+/* Cards alternate: left half, right half, left half... */
+.showcase__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+  align-items: center;
+}
+.showcase__item + .showcase__item {
+  margin-top: 40px;
+}
+.showcase__item--left .showcase__card { grid-column: 1; grid-row: 1; }
+.showcase__item--right .showcase__card { grid-column: 3; grid-row: 1; }
+/* Painted photo in the empty space beside a section's first card.
+   PaintedPhoto.jsx draws the brush strokes and the photo inside this SVG. */
+.showcase__photo {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  width: clamp(260px, 30vw, 420px);
+  aspect-ratio: 4 / 3;
+}
+.showcase__item--left .showcase__photo {
+  grid-column: 3;
+}
+/* Dot on the timeline for each card */
+.showcase__node {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--tree);
+  position: relative;
+  z-index: 1;
+}
+/* Branch from each card to the timeline */
+.showcase__card::before {
+  display: none;
+}
+.showcase__card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 72px;
+  border-top: 2px solid var(--tree);
+}
+.showcase__item--left .showcase__card::after { left: 100%; }
+.showcase__item--right .showcase__card::after { right: 100%; }
+.showcase__date {
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: var(--fs-meta);
+}
+.showcase__end {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 56px;
+}
+
+/* Bigger project cards with a hero picture on the outer side */
+.showcase__card--image {
+  padding: 0;
+  gap: 0;
+  min-height: 300px;
+  overflow: visible;
+}
+.showcase__card--image .entry-box__main {
+  padding: 26px 28px 28px;
+  align-self: center;
+}
+.showcase__card--image .entry-box__title {
+  font-size: 1.375rem;
+}
+.showcase__media {
+  flex: 0 0 52%;
+  align-self: stretch;
+  min-height: 300px;
+  border-radius: var(--radius) 0 0 var(--radius);
+  overflow: hidden;
+  background: #0e2a47;             /* same navy as the blueprint pictures */
+  display: flex;
+  align-items: center;
+}
+.showcase__media img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;             /* whole picture always visible, never cropped */
+}
+/* Right-hand cards: picture on the right (outer) side */
+.showcase__item--right .showcase__card--image {
+  flex-direction: row-reverse;
+}
+.showcase__item--right .showcase__media {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.showcase__end {
+  position: relative;
+  text-align: center;
+  margin-top: 48px;
+}
+
+/* ── Scroll-linked edge fade (like the reference CodePen) ──
+   Items fade in as they come up from the bottom edge of the screen and fade
+   out as they leave at the top; their timeline dot grows and shrinks with them.
+   It follows the scrollbar exactly (no timers).
+
+   Chrome / Edge / Safari: done entirely in CSS with scroll-driven animations
+   (animation-timeline: view()). The browser runs these alongside scrolling,
+   so they stay smooth.
+   Firefox (no support yet): useReveal.js sets --reveal from JavaScript instead.
+   Only active once the page script has started (html.reveal-ready). */
+@keyframes edge-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes edge-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes edge-dot-in   { from { transform: scale(0.3); } to { transform: scale(1); } }
+@keyframes edge-dot-out  { from { transform: scale(1); } to { transform: scale(0.3); } }
+@keyframes edge-grow-in  { from { transform: scale(0.8); } to { transform: scale(1); } }
+@keyframes edge-shrink-out { from { transform: scale(1); } to { transform: scale(0.8); } }
+@supports (animation-timeline: view()) {
+  /* Two animations on the same item:
+     1. fade in while it enters at the bottom (entry 0% to 80%), then hold;
+     2. fade out while it leaves at the top (exit 20% to 100%).
+     "forwards" keeps each end state; the later animation wins while it runs. */
+  .reveal-ready [data-reveal] {
+    animation: edge-fade-in linear forwards, edge-fade-out linear forwards;
+    animation-timeline: view(), view();
+    animation-range: entry 0% entry 80%, exit 20% exit 100%;
+  }
+  .reveal-ready [data-reveal] .journey__marker,
+  .reveal-ready [data-reveal] .showcase__node {
+    animation: edge-dot-in linear forwards, edge-dot-out linear forwards;
+    animation-timeline: view(), view();
+    animation-range: entry 0% entry 80%, exit 20% exit 100%;
+  }
+  /* The card itself grows from 80% to full size as it comes in, holds through
+     the middle of the screen, and shrinks back to 80% as it leaves. */
+  .reveal-ready [data-reveal] .journey__card,
+  .reveal-ready [data-reveal] .showcase__card,
+  .reveal-ready .entry-box[data-reveal] {
+    animation: edge-grow-in linear forwards, edge-shrink-out linear forwards,
+      edge-fade-in linear forwards, edge-fade-out linear forwards;
+    animation-timeline: view(), view(), view(), view();
+    animation-range: entry 0% entry 80%, exit 20% exit 100%, entry 0% entry 80%, exit 20% exit 100%;
+  }
+  .reveal-ready [data-reveal] .journey__card,
+  .reveal-ready [data-reveal] .showcase__card {
+    animation: edge-grow-in linear forwards, edge-shrink-out linear forwards;
+    animation-timeline: view(), view();
+    animation-range: entry 0% entry 80%, exit 20% exit 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-ready [data-reveal] .journey__marker,
+    .reveal-ready [data-reveal] .showcase__node,
+    .reveal-ready [data-reveal] .journey__card,
+    .reveal-ready [data-reveal] .showcase__card {
+      animation: none;              /* keep the fade, skip size changes */
+    }
+    .reveal-ready .entry-box[data-reveal] {
+      animation: edge-fade-in linear forwards, edge-fade-out linear forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 80%, exit 20% exit 100%;
+    }
+  }
+}
+@supports not (animation-timeline: view()) {
+  .reveal-ready [data-reveal] {
+    opacity: var(--reveal, 0);
+  }
+  .reveal-ready [data-reveal] .journey__marker,
+  .reveal-ready [data-reveal] .showcase__node {
+    transform: scale(calc(0.3 + 0.7 * var(--reveal, 0)));
+  }
+  .reveal-ready [data-reveal] .journey__card,
+  .reveal-ready [data-reveal] .showcase__card,
+  .reveal-ready .entry-box[data-reveal] {
+    transform: scale(calc(0.8 + 0.2 * var(--reveal, 0)));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-ready [data-reveal] .journey__marker,
+    .reveal-ready [data-reveal] .showcase__node,
+    .reveal-ready [data-reveal] .journey__card,
+    .reveal-ready [data-reveal] .showcase__card,
+    .reveal-ready .entry-box[data-reveal] {
+      transform: none;
+    }
+  }
+}
+
+/* Cards grow/shrink from the side that touches the timeline */
+.journey__item--left .journey__card,
+.showcase__item--left .showcase__card {
+  transform-origin: right center;
+}
+.journey__item--right .journey__card,
+.showcase__item--right .showcase__card {
+  transform-origin: left center;
+}
+.entry-list .entry-box {
+  transform-origin: left center;    /* list pages: tree line is on the left */
+}
+
+/* ── Small screens ── */
+@media (max-width: 760px) {
+  /* Phones: timeline is on the left, so every card grows from its left edge */
+  .journey__item--left .journey__card,
+  .showcase__item--left .showcase__card {
+    transform-origin: left center;
+  }
+  /* Homepage sections: one column of cards */
+  .flow {
+    margin-top: 80px;
+  }
+  .showcase {
+    padding: 64px 0 72px;
+  }
+  .showcase__heading {
+    margin-bottom: 32px;
+  }
+  .showcase__heading {
+    /* small enough that "Projects I Have Taken On" stays on one line,
+       so the scribble behind it doesn't stretch over two lines */
+    font-size: clamp(1.375rem, 6.4vw, 1.875rem);
+    white-space: nowrap;
+  }
+  .journey__heading {
+    font-size: 1.875rem;
+  }
+  .about__text {
+    font-size: var(--fs-body);
+  }
+  .showcase__list {
+    width: auto;
+    left: 0;
+    transform: none;
+  }
+  .showcase__list::before {
+    left: 13px;
+  }
+  .showcase__item {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .showcase__item + .showcase__item {
+    margin-top: 24px;
+  }
+  .showcase__item--left .showcase__card,
+  .showcase__item--right .showcase__card {
+    grid-column: 2;
+  }
+  .showcase__node {
+    grid-column: 1;
+    width: 14px;
+    height: 14px;
+  }
+  .showcase__item--left .showcase__card::after,
+  .showcase__item--right .showcase__card::after {
+    left: auto;
+    right: 100%;
+    width: 7px;
+  }
+  .showcase__media,
+  .showcase__item--right .showcase__media {
+    min-height: 0;
+  }
+  /* Phones: picture goes on top of the card */
+  .showcase .showcase__card--image,
+  .showcase .showcase__item--right .showcase__card--image {
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+  }
+  .showcase__media,
+  .showcase__item--right .showcase__media {
+    flex-basis: auto;
+    height: 180px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .showcase__card--image .entry-box__main {
+    padding: 18px 18px 20px;
+  }
+  :root {
+    --fs-page: 1.875rem;
+    --fs-detail: 1.625rem;
+  }
+  .page {
+    padding-top: 28px;
+  }
+  /* Phones: the painted photo sits above the first card */
+  .showcase__photo,
+  .showcase__item--left .showcase__photo {
+    grid-column: 2;
+    width: 240px;
+    margin-bottom: 16px;
+  }
+  .showcase__item:has(.showcase__photo) .showcase__card {
+    grid-row: 2;
+  }
+  .tabs__list {
+    padding: 10px var(--gutter);
+    gap: 4px;
+  }
+  .tabs__tab {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 0.9375rem;
+  }
+  .entry-page {
+    --tree-x: 24px;
+    padding-left: 24px;
+  }
+  /* Phones: smaller corner photo */
+  .entry-page.entry-page--photos {
+    --photo-w: 80px;
+    --photo-x: 8px;     /* phones: photo sits inside the card corner */
+    --photo-y: 8px;
+  }
+  .entry-page .list-header::before {
+    top: -28px;
+  }
+  .entry-box {
+    padding: 18px 18px 20px;
+  }
+  /* Phones: date sits above the title */
+  .entry-box__main {
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  /* With a logo panel: panel stays on the left, text block beside it */
+  .entry-box--with-logo {
+    flex-direction: row;
+    gap: 16px;
+  }
+  .entry-box--with-logo .entry-box__logo {
+    margin: -18px 0 -20px;
+  }
+  .entry-box__date {
+    margin: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 32px;
+  }
+  .hero__photo {
+    width: 240px;
+  }
+  /* Runway moves to the left edge, all milestones sit to its right */
+  .runway {
+    left: 38px;
+    width: 64px;
+  }
+  .journey__item {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .journey__item + .journey__item {
+    margin-top: 28px;
+  }
+  .journey__item--left .journey__card,
+  .journey__item--right .journey__card {
+    grid-column: 2;
+  }
+  .journey__marker {
+    grid-column: 1;
+  }
+  /* Phones: the painted photo sits above its card, right of the runway */
+  .journey__item--left .journey__photo,
+  .journey__item--right .journey__photo {
+    grid-column: 2;
+    width: 220px;
+    margin-bottom: 12px;
+  }
+  .journey__item--left .journey__photo--portrait,
+  .journey__item--right .journey__photo--portrait {
+    width: 170px;
+  }
+  .journey__item:has(.journey__photo) .journey__card,
+  .journey__item:has(.journey__photo) .journey__marker {
+    grid-row: 2;
+  }
+  .journey__item--left .journey__card::after,
+  .journey__item--right .journey__card::after {
+    left: auto;
+    right: 100%;
+    width: 9px;
+  }
+  .journey__logo {
+    width: 76px;
+    padding: 8px;
+  }
+  .journey__body {
+    padding: 14px 16px 16px;
+  }
+  .entry-box__logo {
+    width: 88px;
+  }
+  .image-grid,
+  .figures,
+  .figures--sequence {
+    grid-template-columns: 1fr;
+  }
+  /* Phones: pictures stack, so the before → after arrow points down */
+  .figures__arrow {
+    justify-self: center;
+    margin: 0;
+    transform: rotate(90deg);
+  }
+  .detail__head {
+    padding: 22px 18px 20px;
+  }
+  .detail__section {
+    padding: 22px 18px 24px;
+  }
+  .detail__divider {
+    margin: 0 18px;
+  }
+}
+
+/* ── Marker scribble behind the section titles ──
+   The SVG sits in the same box as the word, a bit wider and taller,
+   and z-index -1 puts it underneath the letters. isolation keeps that
+   "underneath" local to the title so it never slips behind the page. */
+.scribble {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: 0 0.1em;
+}
+.scribble__mark {
+  position: absolute;
+  z-index: -1;
+  top: -0.14em;
+  left: -0.35em;
+  width: calc(100% + 0.7em);
+  height: calc(100% + 0.28em);
+  overflow: visible;
+  pointer-events: none;
+}
+.scribble__pen {
+  fill: none;
+  stroke-width: 6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;  /* same pen width on every title */
+}
+.scribble__pen--yellow {
+  stroke: #fbe06e;
+}
+.scribble__pen--blue {
+  stroke: #8fb0e6;               /* lighter than the reference so navy text stays readable */
+}
+.scribble__pen--ink {
+  stroke: var(--ink);
+}
+/* Dark scribble: yellow letters on top, like the reference */
+.scribble--ink .scribble__text {
+  color: #fbe06e;
+}

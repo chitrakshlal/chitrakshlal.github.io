@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#173a5e" stroke-width="1"/>
+    </pattern>
+    <pattern id="major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0V100" fill="none" stroke="#1e4a73" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#8fb3d1"/>
+    </marker>
+  </defs>
+  <rect width="640" height="560" fill="#0e2a47"/>
+  <rect width="640" height="560" fill="url(#minor)"/>
+  <rect width="640" height="560" fill="url(#major)"/>
+
+  <text x="40" y="52" fill="#d6ecff" font-size="18" font-weight="700">BEST FLIGHT 5.5 M</text>
+  <text x="40" y="74" fill="#8fb3d1" font-size="12">PLAN VIEW, TRIMMED BY FLIGHT TEST</text>
+
+  <g fill="none" stroke-linejoin="round">
+    <!-- centreline -->
+    <path d="M320 100V440" stroke="#8fb3d1" stroke-width="1" stroke-dasharray="8 5"/>
+
+    <!-- tailplane, wings and fuselage -->
+    <path d="M318 382L248 394Q244 400 248 408L318 414M322 382L392 394Q396 400 392 408L322 414" stroke="#7cc8ec" stroke-width="2"/>
+    <path d="M320 215L90 232Q80 243 90 254L320 285M320 215L550 232Q560 243 550 254L320 285" fill="#0e2a47" stroke="#7cc8ec" stroke-width="2.5"/>
+    <path d="M320 120C332 135 334 160 334 190L330 400H310L306 190C306 160 308 135 320 120Z" fill="#0e2a47" stroke="#d6ecff" stroke-width="2"/>
+
+    <!-- wing ribs -->
+    <path d="M150 226L150 262M210 222L210 270M270 218L270 278M370 218L370 278M430 222L430 270M490 226L490 262" stroke="#1e4a73" stroke-width="1.5"/>
+
+    <!-- trim weight moved back after the nose dives -->
+    <rect x="312" y="150" width="16" height="22" rx="2" stroke="#f5b942" stroke-width="2.5"/>
+    <path d="M334 160L420 160L440 140" stroke="#8fb3d1" stroke-width="1"/>
+
+    <!-- centre of gravity -->
+    <circle cx="320" cy="248" r="10" stroke="#f5b942" stroke-width="2.5"/>
+    <path d="M320 232V264M304 248H336" stroke="#f5b942" stroke-width="1.5"/>
+    <path d="M330 258L420 300L440 300" stroke="#8fb3d1" stroke-width="1"/>
+
+    <!-- wingspan dimension -->
+    <path d="M90 258V338M550 258V338" stroke="#8fb3d1" stroke-width="1" stroke-dasharray="4 4"/>
+    <path d="M92 330H548" stroke="#8fb3d1" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+    <!-- aerofoil section -->
+    <path d="M60 480C62 464 120 454 170 460C210 465 235 474 252 480C225 485 150 490 100 490C70 490 60 486 60 480Z" fill="#0e2a47" stroke="#7cc8ec" stroke-width="2"/>
+    <path d="M60 480H252" stroke="#8fb3d1" stroke-width="1" stroke-dasharray="6 4"/>
+  </g>
+
+  <g font-size="13">
+    <text x="444" y="144" fill="#f5b942">TRIM WEIGHT</text>
+    <text x="444" y="304" fill="#f5b942">CENTRE OF GRAVITY</text>
+    <text x="350" y="322" fill="#d6ecff">WINGSPAN</text>
+    <text x="60" y="448" fill="#7cc8ec">AEROFOIL SECTION</text>
+  </g>
+  <g fill="#8fb3d1">
+    <circle cx="334" cy="160" r="2.5"/><circle cx="330" cy="258" r="2.5"/>
+  </g>
+
+  <rect x="410" y="502" width="212" height="40" fill="#0e2a47" stroke="#8fb3d1" stroke-width="1.5"/>
+  <text x="422" y="527" fill="#d6ecff" font-size="14" font-weight="700">GLIDER ASSEMBLY</text>
+</svg>
