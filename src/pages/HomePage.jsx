@@ -26,10 +26,9 @@ export default function HomePage() {
           {/* Welcome line sits above the name and reads into it: "Welcome, I'm / Chitraksh Lal" */}
           <p className="hero__welcome">Welcome, I'm</p>
           <h1 className="hero__name">Chitraksh Lal</h1>
-          <p className="hero__tagline">
-            Aeronautical Engineering student focused on aircraft maintenance, composite repair and
-            leveraging digital tools for MRO
-          </p>
+          <blockquote className="hero__quote">
+            <p>&ldquo;Be curious, not judgemental.&rdquo;</p>
+          </blockquote>
           <p className="hero__intro">
             I design, analyse and build engineering projects, from CAD and simulation to working
             prototypes.
